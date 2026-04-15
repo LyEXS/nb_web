@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NB WEB — Demandes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <nav>
+    <div>
+      <div class="logo-name">NB WEB</div>
+      <div class="logo-tag">From Homes to Horizons</div>
+    </div>
+    <div class="nav-right">
+      <a href="index.html" class="btn-admin">⇤ Déconnexion</a>
+    </div>
+  </nav>
+  <div class="progress">
+    <div class="progress-fill" style="width:0%"></div>
+  </div>
+
+  <div class="page-wrap" style="max-width:960px">
+    <div class="admin-grid">
+
+      <aside class="sidebar">
+        <div>
+          <div class="sb-section">Dashboard</div>
+          <a href="admin.html" class="sb-item"><span>◈</span> Vue d'ensemble</a>
+          <a href="admin-requests.html" class="sb-item active"><span>📋</span> Demandes <span
+              style="background:#fef3e2;color:#7a4a00;font-size:10px;padding:1px 7px;margin-left:auto">7</span></a>
+
+          <div class="sb-section">Personnalisation</div>
+          <a href="admin-forms.html" class="sb-item"><span>⊞</span> Formulaires</a>
+          <a href="admin-services.html" class="sb-item"><span>⊡</span> Services</a>
+          <a href="admin-ui.html" class="sb-item"><span>⊙</span> Interface</a>
+
+          <div class="sb-section">Paramètres</div>
+          <a href="admin-creds.html" class="sb-item"><span>🔑</span> Identifiants</a>
+          <a href="admin-features.html" class="sb-item"><span>⚙</span> Fonctionnalités</a>
+          <a href="admin-notifs.html" class="sb-item"><span>🔔</span> Notifications</a>
+        </div>
+        <div class="sb-foot">
+          <div class="sb-user">Admin NB WEB</div>
+          <div style="margin-top:2px">Super Administrateur</div>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <div class="divider" style="margin:0;border:none;flex:1">Toutes les demandes</div>
+          <select style="font-size:12px;padding:5px 10px;border:1px solid #ccc;background:#fafaf8;font-family:inherit">
+            <option>Tous les statuts</option>
+            <option>En attente</option>
+            <option>En cours</option>
+            <option>Traité</option>
+          </select>
+        </div>
+
+        <table class="req">
+          <thead>
+            <tr>
+              <th>Référence</th>
+              <th>Client</th>
+              <th>E-mail</th>
+              <th>Service</th>
+              <th>Date</th>
+              <th>Statut</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NB-2026-0024</td>
+              <td>Mohamed A.</td>
+              <td style="color:#888;font-size:12px">m.ali@email.com</td>
+              <td>Visa & Voyage</td>
+              <td>13/04/2026</td>
+              <td><span class="status st-wait">En attente</span></td>
+              <td><select
+                  style="font-size:11px;padding:3px 6px;border:1px solid #ccc;background:#fafaf8;font-family:inherit">
+                  <option>En attente</option>
+                  <option>En cours</option>
+                  <option>Traité</option>
+                </select></td>
+            </tr>
+            <tr>
+              <td>NB-2026-0023</td>
+              <td>Sara B.</td>
+              <td style="color:#888;font-size:12px">sara.b@email.com</td>
+              <td>Immobilier</td>
+              <td>12/04/2026</td>
+              <td><span class="status st-prog">En cours</span></td>
+              <td><select
+                  style="font-size:11px;padding:3px 6px;border:1px solid #ccc;background:#fafaf8;font-family:inherit">
+                  <option>En attente</option>
+                  <option selected>En cours</option>
+                  <option>Traité</option>
+                </select></td>
+            </tr>
+            <tr>
+              <td>NB-2026-0022</td>
+              <td>Karim L.</td>
+              <td style="color:#888;font-size:12px">karim.l@email.com</td>
+              <td>Informatique</td>
+              <td>11/04/2026</td>
+              <td><span class="status st-done">Traité</span></td>
+              <td><select
+                  style="font-size:11px;padding:3px 6px;border:1px solid #ccc;background:#fafaf8;font-family:inherit">
+                  <option>En attente</option>
+                  <option>En cours</option>
+                  <option selected>Traité</option>
+                </select></td>
+            </tr>
+            <tr>
+              <td>NB-2026-0021</td>
+              <td>Nadia M.</td>
+              <td style="color:#888;font-size:12px">nadia.m@email.com</td>
+              <td>Autre demande</td>
+              <td>10/04/2026</td>
+              <td><span class="status st-wait">En attente</span></td>
+              <td><select
+                  style="font-size:11px;padding:3px 6px;border:1px solid #ccc;background:#fafaf8;font-family:inherit">
+                  <option>En attente</option>
+                  <option>En cours</option>
+                  <option>Traité</option>
+                </select></td>
+            </tr>
+            <tr>
+              <td>NB-2026-0020</td>
+              <td>Yacine D.</td>
+              <td style="color:#888;font-size:12px">yacine.d@email.com</td>
+              <td>Visa & Voyage</td>
+              <td>09/04/2026</td>
+              <td><span class="status st-done">Traité</span></td>
+              <td><select
+                  style="font-size:11px;padding:3px 6px;border:1px solid #ccc;background:#fafaf8;font-family:inherit">
+                  <option>En attente</option>
+                  <option>En cours</option>
+                  <option selected>Traité</option>
+                </select></td>
+            </tr>
+          </tbody>
+        </table>
+      </main>
+
+    </div>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+- Ajouter un service mail pour l'admin ou il sera notifié par email quand une nouvelle demande arrivera sur la plateforme 
+- AJouter des Dropdown sur les fields suivants : 
+type de visas : 
+    visa étude 
+    visé professionelle 
+    visa long séjour 
+    visa transit 
+    visa tourisme 
+
+    pour pays de destination faire un dropdown avec toute la lsite des pays avec un champs de recherche 
+
+
+    Documents actuellement on possession, un checkgroup :   
+        Documents en votre possession
+        Passeport valide (+6 mois)
+        Justificatif de revenus
+        Réservation hôtelière
+        Assurance voyage
+        Lettre d'invitation
+
+
+pour informatique: 
+    type de prestations : 
+        site vitrine, 
+        site e-commerce, 
+        application mobile, 
+        logiciel métier 
+        maintenance et support 
+        foramtion(s) 
+
+    fonctionnalités: 
+        paiement en ligne, 
+        espace membre, 
+        tableau de bord,
+        application mobile, 
+        referencement SEO 
+
+pour autre demande 
+    catégorier : 
+        conseil et orientation 
+        légalisation 
+

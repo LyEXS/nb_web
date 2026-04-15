@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NB WEB — Immobilier</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div>
+    <div class="logo-name">NB WEB</div>
+    <div class="logo-tag">From Homes to Horizons</div>
+  </div>
+  <div class="nav-right">
+    <span class="nav-crumb">Étape 3</span>
+    <a href="admin-login.html" class="btn-admin">⬡ Admin</a>
+  </div>
+</nav>
+<div class="progress"><div class="progress-fill" style="width:72%"></div></div>
+
+<div class="page-wrap" style="max-width:640px">
+
+  <a href="services.html" style="font-size:13px;color:#888;text-decoration:none;display:inline-block;margin-bottom:20px">← Retour</a>
+
+  <h2 style="margin-bottom:6px">Immobilier</h2>
+  <div class="badge-row">
+    <span class="badge badge-blue">🏠 Immobilier</span>
+    <span class="badge">👤 Mohamed</span>
+  </div>
+
+  <div class="box">
+    <div class="divider">Détails de votre demande</div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Type de bien <em class="required-tag">Requis</em></label>
+        <select>
+          <option>Appartement</option>
+          <option>Villa / Maison</option>
+          <option>Terrain</option>
+          <option>Local commercial</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Type de transaction <em class="required-tag">Requis</em></label>
+        <select>
+          <option>Achat</option>
+          <option>Location</option>
+          <option>Investissement locatif</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Ville / Région <em class="required-tag">Requis</em></label>
+      <input type="text" placeholder="Sétif, Alger, Oran…">
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Budget (DZD)</label>
+        <input type="text" placeholder="Ex : 8 000 000">
+      </div>
+      <div class="field">
+        <label>Surface souhaitée (m²)</label>
+        <input type="number" placeholder="80">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Critères essentiels</label>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#1a1a1a;cursor:pointer"><input type="checkbox"> Proche école</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#1a1a1a;cursor:pointer"><input type="checkbox"> Parking inclus</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#1a1a1a;cursor:pointer"><input type="checkbox"> Ascenseur</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#1a1a1a;cursor:pointer"><input type="checkbox"> Jardin ou terrasse</label>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:8px">
+      <label>Précisions supplémentaires</label>
+      <textarea placeholder="Délai, financement, localisation…"></textarea>
+    </div>
+
+    <a href="success.html">
+      <button class="btn-primary">Envoyer la demande →</button>
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>

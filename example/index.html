@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NB WEB — From Homes to Horizons</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mesh"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<nav>
+  <div class="logo" onclick="go('reg')">
+    <div class="lm"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L17.5 15.5H2.5L10 2Z" fill="#C9A84C"/><circle cx="5.5" cy="15.5" r="2.5" fill="rgba(255,255,255,.22)"/></svg></div>
+    <div><div class="ln">NB WEB</div><div class="lt">From Homes to Horizons</div></div>
+  </div>
+  <div class="nav-r">
+    <span id="nav-crumb"></span>
+    <button class="btn-adm" onclick="go('login')">⬡ Admin</button>
+  </div>
+</nav>
+<div class="prog"><div class="pf" id="pf" style="width:0%"></div></div>
+
+<!-- PAGE: INSCRIPTION -->
+<div class="page" id="pg-reg">
+  <div class="hero">
+    <div class="eyb au d1"><div class="eyb-l"></div>Bienvenue sur NB WEB</div>
+    <h1 class="ht au d2">Votre avenir,<br><em>notre passion.</em></h1>
+    <p class="hp au d3">Visa, immobilier, digital — NB WEB vous accompagne à chaque étape, de chez vous jusqu'aux horizons les plus ambitieux.</p>
+    <div class="pills au d4">
+      <div class="pill"><div class="pd" style="background:var(--gd)"></div>Traitement rapide</div>
+      <div class="pill"><div class="pd" style="background:var(--gr)"></div>Suivi personnalisé</div>
+      <div class="pill"><div class="pd" style="background:var(--n)"></div>100% sécurisé</div>
+    </div>
+  </div>
+  <div class="fp">
+    <div class="fh au d1">Créer votre compte</div>
+    <div class="fsb au d2">Quelques informations pour commencer</div>
+    <div class="r2 au d3">
+      <div class="f" id="f-fn"><label>Prénom</label><input id="fn" placeholder="Votre prénom" maxlength="50" autocomplete="given-name" oninput="vld(this,'f-fn','nm')"><div class="fu"></div><div class="fic">✓</div><div class="fe">Min. 2 caractères</div></div>
+      <div class="f" id="f-ln"><label>Nom</label><input id="ln" placeholder="Votre nom" maxlength="50" autocomplete="family-name" oninput="vld(this,'f-ln','nm')"><div class="fu"></div><div class="fic">✓</div><div class="fe">Min. 2 caractères</div></div>
+    </div>
+    <div class="f au d3" id="f-em"><label>E-mail</label><input id="em" type="email" placeholder="vous@email.com" maxlength="100" autocomplete="email" oninput="vld(this,'f-em','ml')"><div class="fu"></div><div class="fic">✓</div><div class="fe">Adresse invalide</div></div>
+    <div class="r2 au d4">
+      <div class="f" id="f-ph"><label>Téléphone</label><input id="ph" type="tel" placeholder="+213 ..." maxlength="20" autocomplete="tel" oninput="vld(this,'f-ph','tl')"><div class="fu"></div><div class="fic">✓</div><div class="fe">Min. 8 chiffres</div></div>
+      <div class="f" id="f-db"><label>Date de naissance</label><input id="db" type="date" autocomplete="bday" onchange="vld(this,'f-db','dt')"><div class="fu"></div><div class="fic">✓</div><div class="fe">Requis</div></div>
+    </div>
+    <div class="f au d4" id="f-pw"><label>Mot de passe</label><input id="pw" type="password" placeholder="Min. 8 caractères" maxlength="100" autocomplete="new-password" oninput="pwStr(this.value);vld(this,'f-pw','pd')"><div class="fu"></div><div class="pm"><div class="ps" id="pb1"></div><div class="ps" id="pb2"></div><div class="ps" id="pb3"></div><div class="ps" id="pb4"></div></div><div class="ph" id="ph2"></div><div class="fe">Min. 8 caractères</div></div>
+    <div class="fac au d5">
+      <button class="btn btn-n" onclick="doReg()">Créer mon compte →</button>
+      <button class="lk" onclick="go('cli-login')">J'ai déjà un compte — Se connecter</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: CONNEXION CLIENT -->
+<div class="page" id="pg-cli-login">
+  <div class="lb au">
+    <div style="text-align:center;margin-bottom:24px">
+      <div class="lm" style="width:44px;height:44px;border-radius:11px;margin:0 auto"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L17.5 15.5H2.5L10 2Z" fill="#C9A84C"/><circle cx="5.5" cy="15.5" r="2.5" fill="rgba(255,255,255,.22)"/></svg></div>
+      <div class="fh" style="margin-top:14px;margin-bottom:4px">Bon retour !</div>
+      <div class="fsb" style="margin-bottom:0">Connectez-vous à votre compte NB WEB</div>
+    </div>
+    <div class="le" id="cl-err">Identifiants incorrects.</div>
+    <div class="cf"><label>Adresse e-mail</label><input id="cl-em" type="email" placeholder="vous@email.com" autocomplete="email" onkeydown="if(event.key==='Enter')cliLogin()"></div>
+    <div class="cf"><label>Mot de passe</label><input id="cl-pw" type="password" placeholder="Votre mot de passe" autocomplete="current-password" onkeydown="if(event.key==='Enter')cliLogin()"></div>
+    <button class="btn btn-n" onclick="cliLogin()">Se connecter →</button>
+    <div style="text-align:center;margin-top:18px"><button class="lk" onclick="go('reg')">← Créer un compte</button></div>
+  </div>
+</div>
+
+<!-- PAGE: SÉLECTEUR -->
+<div class="page" id="pg-sel">
+  <div class="sw">
+    <div class="shi au">Bonjour, <strong id="uname">—</strong> 👋</div>
+    <div class="st au d1">De quoi avez-vous besoin ?</div>
+    <div class="ss au d2">Choisissez votre service pour démarrer votre démarche</div>
+    <div class="cg" id="cards-grid"></div>
+  </div>
+</div>
+
+<!-- PAGE: FORMULAIRE -->
+<div class="page" id="pg-form">
+  <div class="fw">
+    <button class="back au" onclick="go('sel')">← Retour</button>
+    <div class="fpt au d1" id="fpt">Demande</div>
+    <div class="br au d2"><div class="bdg" id="fbdg"></div><div class="bdg bu" id="fubdg"></div></div>
+    <div class="fc au d3" id="fbody"></div>
+  </div>
+</div>
+
+<!-- PAGE: SUCCÈS -->
+<div class="page" id="pg-suc">
+  <div class="si">✓</div>
+  <div class="stt">Demande envoyée !</div>
+  <p class="sds">Votre dossier a été enregistré avec succès. Notre équipe vous contactera dans les 24 à 48 heures ouvrables.</p>
+  <div class="srf" id="srf">Référence : —</div>
+  <div class="sbt">
+    <button class="btn btn-o" onclick="go('sel')">Nouvelle demande</button>
+    <button class="btn btn-n" style="padding:15px 40px;width:auto" onclick="go('reg')">Retour à l'accueil</button>
+  </div>
+</div>
+
+<!-- PAGE: ADMIN LOGIN -->
+<div class="page" id="pg-login">
+  <div class="lb au">
+    <div style="text-align:center;margin-bottom:24px">
+      <div class="lm" style="width:44px;height:44px;border-radius:11px;margin:0 auto"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2L19 17H3L11 2Z" fill="#C9A84C"/><circle cx="6" cy="17" r="2.5" fill="rgba(255,255,255,.22)"/></svg></div>
+      <div class="fh" style="margin-top:14px;margin-bottom:4px">Administration</div>
+      <div class="fsb" style="margin-bottom:0">Accès réservé au personnel autorisé</div>
+    </div>
+    <div class="le" id="lerr">Identifiants incorrects.</div>
+    <div class="cf"><label>Identifiant</label><input id="au" autocomplete="username" onkeydown="if(event.key==='Enter')login()"></div>
+    <div class="cf"><label>Mot de passe</label><input id="ap" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></div>
+    <button class="btn btn-n" onclick="login()">Se connecter →</button>
+    <div id="lattempts" style="font-size:11px;color:var(--or);text-align:center;margin-top:10px"></div>
+    <div style="text-align:center;margin-top:18px"><button class="lk" onclick="go('reg')">← Retour au site</button></div>
+  </div>
+</div>
+
+<!-- PAGE: ADMIN DASHBOARD -->
+<div class="page" id="pg-admin">
+  <div class="al">
+    <aside class="sb">
+      <div>
+        <div class="sl2">Dashboard</div>
+        <div class="si2 on" onclick="pnl('dash',this)"><span>◈</span>Vue d'ensemble</div>
+        <div class="si2" id="sb-req" onclick="pnl('req',this)">
+          <span>📋</span>Demandes
+          <span class="nbadge" id="req-badge">0</span>
+        </div>
+        <div class="sl2">Personnalisation</div>
+        <div class="si2" onclick="pnl('builder',this)"><span>⊞</span>Formulaires</div>
+        <div class="si2" onclick="pnl('svc',this)"><span>⊡</span>Services</div>
+        <div class="si2" onclick="pnl('ui',this)"><span>⊙</span>Interface</div>
+        <div class="sl2">Paramètres</div>
+        <div class="si2" onclick="pnl('cred',this)"><span>🔑</span>Identifiants</div>
+        <div class="si2" onclick="pnl('feat',this)"><span>⚙</span>Fonctionnalités</div>
+        <div class="si2" onclick="pnl('notif',this)"><span>🔔</span>Notifications</div>
+      </div>
+      <div class="sfot">
+        <div style="display:flex;align-items:center;gap:9px;padding:8px 10px">
+          <div class="sav">A</div>
+          <div><div class="snu">Admin NB WEB</div><div class="sro">Super Administrateur</div></div>
+        </div>
+        <button class="blo" onclick="logout()">⇤ Déconnexion</button>
+      </div>
+    </aside>
+    <main class="am" id="admin-main">
+      <!-- panels injected by admin.js -->
+    </main>
+  </div>
+</div>
+
+<!-- MODALES -->
+<div class="mo" id="mo-field">
+  <div class="mb">
+    <div class="mt2" id="mft">Configurer le champ</div>
+    <div class="ms2">Personnalisez ce champ de formulaire</div>
+    <input type="hidden" id="mft2"><input type="hidden" id="mfi" value="-1">
+    <div class="mf"><label>Libellé</label><input id="mfl" placeholder="Ex: Nom complet…" maxlength="80"></div>
+    <div class="mf" id="mfp"><label>Placeholder</label><input id="mfph" placeholder="Ex: Entrez votre nom…" maxlength="100"></div>
+    <div class="mf" id="mfo" style="display:none"><label>Options (une par ligne)</label><textarea id="mfop" rows="4" placeholder="Option 1&#10;Option 2"></textarea></div>
+    <div class="mf" id="mfc" style="display:none"><label>Cases (une par ligne)</label><textarea id="mfck" rows="4" placeholder="Passeport valide&#10;Billet d'avion"></textarea></div>
+    <div class="mf"><label>Obligatoire ?</label><select id="mfr"><option value="0">Non</option><option value="1">Oui</option></select></div>
+    <div class="mft"><button class="btn btn-o btn-sm" onclick="closeMo('mo-field')">Annuler</button><button class="btn btn-n btn-sm" onclick="confirmF()">Enregistrer ✓</button></div>
+  </div>
+</div>
+
+<div class="mo" id="mo-svc">
+  <div class="mb">
+    <div class="mt2">Nouveau service</div><div class="ms2">Ajoutez un service à votre catalogue</div>
+    <div class="mf"><label>Nom</label><input id="sn" maxlength="50"></div>
+    <div class="mf"><label>Description</label><input id="sd" maxlength="120"></div>
+    <div class="mf"><label>Icône (emoji)</label><input id="si2" maxlength="4" placeholder="🌍"></div>
+    <div class="mf"><label>Couleur</label><select id="sc">
+      <option value="linear-gradient(135deg,#111827,#1E3A5F)">Bleu nuit</option>
+      <option value="linear-gradient(135deg,#1B5E42,#2A9D6F)">Vert émeraude</option>
+      <option value="linear-gradient(135deg,#B8934A,#D4AF70)">Or chaud</option>
+      <option value="linear-gradient(135deg,#475569,#94A3B8)">Gris ardoise</option>
+      <option value="linear-gradient(135deg,#7C3AED,#A78BFA)">Violet</option>
+    </select></div>
+    <div class="mft"><button class="btn btn-o btn-sm" onclick="closeMo('mo-svc')">Annuler</button><button class="btn btn-n btn-sm" onclick="addSvc()">Ajouter ✓</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
